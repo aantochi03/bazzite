@@ -7,9 +7,10 @@
 # steamos-update --enable-duplicate-detection       -- should perform an update
 # steamos-update                                    -- should perform an update
 
-# Exit Codes:
+# Exit Codes (these follow SteamOS's steamos-update, which Steam expects):
 # 0: Success (e.g., upgrade available, --supports-duplicate-detection handled, or upgrade installed).
-# 7: Failure (e.g., uupd not installed, upgrade already installed, update checks failed, connectivity check failed, or upgrade failed).
+# 1: Error (upgrade failed).
+# 7: No update available (e.g., uupd not installed, upgrade already installed, update checks failed, or connectivity check failed).
 
 _upgrade() {
     # Log rotate the last session
@@ -107,6 +108,6 @@ else
     if [ $? -eq 0 ]; then
         touch /tmp/upgrade-installed
     else
-        exit 7 # Upgrade failed
+        exit 1 # Upgrade failed
     fi
 fi
